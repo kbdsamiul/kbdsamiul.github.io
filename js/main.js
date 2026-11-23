@@ -12,7 +12,28 @@
   /* ---------- simple text bindings ---------- */
   $$("[data-bind]").forEach(function (n) { var v = get(n.getAttribute("data-bind")); if (v != null) n.innerHTML = v; });
   $("#year").textContent = new Date().getFullYear();
-  document.title = D.name.first + " " + D.name.last + " | " + D.role;
+  /* Structured data for each publication, built from data/content.js so it never goes stale */
+  (function () {
+    var plain = function (h) { var t = document.createElement("div"); t.innerHTML = h; return t.textContent; };
+    var arts = (D.publications || []).filter(function (p) { return p.type !== "review-pending"; }).map(function (p) {
+      var o = {
+        "@type": p.type === "chapter" ? "Chapter" : "ScholarlyArticle",
+        "headline": plain(p.title).slice(0, 110),
+        "name": plain(p.title),
+        "author": p.authors.replace(/,? and /, ", ").split(/\.,\s*/).map(function (a) { a = a.trim().replace(/\.$/, ""); return { "@type": "Person", "name": a + "." }; }),
+        "datePublished": String(p.year),
+        "isPartOf": { "@type": p.type === "chapter" ? "Book" : "Periodical", "name": plain(p.venue).split(",")[0] }
+      };
+      if (p.doi) { o.url = "https://doi.org/" + p.doi; o.sameAs = o.url; o.identifier = { "@type": "PropertyValue", "propertyID": "DOI", "value": p.doi }; }
+      return o;
+    });
+    if (!arts.length) return;
+    var ld = document.createElement("script");
+    ld.type = "application/ld+json";
+    ld.textContent = JSON.stringify({ "@context": "https://schema.org", "@type": "ItemList", "name": "Publications by Samiul Alam",
+      "itemListElement": arts.map(function (a, i) { return { "@type": "ListItem", "position": i + 1, "item": a }; }) });
+    document.head.appendChild(ld);
+  })();
 
   /* ---------- hero ---------- */
   var nameEl = $("#heroName");
@@ -27,6 +48,7 @@
     return w;
   }
   nameEl.setAttribute("aria-label", D.name.first + " " + D.name.last);
+  nameEl.textContent = "";
   nameEl.appendChild(word(D.name.first, "outline", 0));
   nameEl.appendChild(word(D.name.last, "solid", D.name.first.length));
   $("#portraitImg").src = D.portrait;

@@ -5,5 +5,5 @@
    Leave it empty ("") to switch visitor counting off.
    ========================================================== */
 window.SITE_CONFIG = {
-  goatcounter: ""
+  goatcounter: "samiulalam"
 };

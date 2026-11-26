@@ -129,7 +129,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=8">
+<link rel="stylesheet" href="css/style.css?v=9">
 </head>
 <body class="is-loading">
 
@@ -147,8 +147,27 @@
       <a href="#recognition">Recognition</a>
       <a href="science/">Science <span aria-hidden="true">↗</span></a>
     </nav>
-    <a class="pill pill--dark" href="#contact">Contact <span class="arrow" aria-hidden="true">↗</span></a>
+    <div class="topbar__right">
+      <a class="pill pill--sci" href="science/">Science <span class="arrow" aria-hidden="true">↗</span></a>
+      <a class="pill pill--dark pill--contact" href="#contact">Contact <span class="arrow" aria-hidden="true">↗</span></a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span></button>
+    </div>
   </header>
+
+  <div class="mmenu" id="mobileMenu" hidden>
+    <nav aria-label="Mobile menu">
+      <a href="#about">About</a>
+      <a href="#research">Research</a>
+      <a href="#publications">Publications</a>
+      <a href="#experience">Experience</a>
+      <a href="#recognition">Recognition</a>
+      <a href="#skills">Skills</a>
+      <a href="#training">Training</a>
+      <a href="#leadership">Leadership</a>
+      <a href="science/" class="mmenu__sci">Science <span aria-hidden="true">↗</span></a>
+      <a href="#contact" class="mmenu__contact">Contact <span aria-hidden="true">↗</span></a>
+    </nav>
+  </div>
 
   <main>
     <!-- HERO -->
@@ -271,6 +290,6 @@
 </div>
 
 <script src="data/content.js?v=8"></script>
-<script src="js/main.js?v=9"></script>
+<script src="js/main.js?v=10"></script>
 </body>
 </html>

@@ -277,12 +277,6 @@
   $$("[data-theme-toggle]").forEach(function (b) {
     b.addEventListener("click", function () { applyTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark", true); });
   });
-  /* follow the device setting until the visitor picks a theme */
-  if (window.matchMedia) {
-    var mq = matchMedia("(prefers-color-scheme: dark)");
-    var follow = function (e) { var saved = null; try { saved = localStorage.getItem("theme"); } catch (x) {} if (!saved) applyTheme(e.matches ? "dark" : "light", false); };
-    if (mq.addEventListener) mq.addEventListener("change", follow); else if (mq.addListener) mq.addListener(follow);
-  }
 
   /* ---------- mobile menu ---------- */
   var menuBtn = $("#menuBtn"), mmenu = $("#mobileMenu");

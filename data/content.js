@@ -17,11 +17,11 @@ window.SITE = {
 
   about: [
     "I am an agronomist with an MSc from Sher-e-Bangla Agricultural University, Dhaka, where I worked under Prof. Dr. Mirza Hasanuzzaman. My research sits where crop production meets environmental stress. I have studied salinity, drought, flooding and heat in field crops, and arsenic and chromium contamination in the soil-plant system.",
-    "My work combines field trials and laboratory physiology with microbiology, climate data analysis and GIS. I have worked on rice, <i>Brassica</i> and millet, and on plant growth-promoting bacteria and biostimulants as tools for sustainable, climate-smart agriculture."
+    "My work combines field trials and laboratory physiology with microbiology, climate data analysis and GIS. I have worked on rice, <i>Brassica</i>, millet and napier grass, and on plant growth-promoting bacteria and biostimulants as tools for sustainable, climate-smart agriculture."
   ],
 
   stats: [
-    { value: 5, label: "Research articles" },
+    { value: 6, label: "Research articles" },
     { value: 1, label: "Review article" },
     { value: 8, label: "Book chapters" },
     { value: 5, label: "International conference presentations" },
@@ -36,7 +36,7 @@ window.SITE = {
   ],
 
   research: [
-    { title: "Crop stress physiology", text: "How field crops respond to salinity, drought, flooding and heat, from growth and yield to ion balance, oxidative stress and antioxidant and glyoxalase defense." },
+    { title: "Crop stress physiology", text: "How food and forage crops respond to salinity, drought, flooding, waterlogging and heat, from growth and yield to ion balance, oxidative stress and antioxidant and glyoxalase defense." },
     { title: "Environmental contamination", text: "Arsenic, chromium and other metals in the soil-plant system, their uptake by crops and practical ways to reduce it for safer food." },
     { title: "Plant-microbe interactions", text: "Isolation and use of plant growth-promoting bacteria, alongside seaweed extracts and other biostimulants, to support crops under stress." },
     { title: "Sustainable and climate-smart agronomy", text: "Crop management practices that keep yields stable under a changing climate while reducing environmental costs." },
@@ -47,6 +47,10 @@ window.SITE = {
      impact is the 2025 Journal Impact Factor (Clarivate JCR, released 2026). Leave it out if unknown. */
   impactNote: "Impact factors are 2025 Journal Impact Factors (Clarivate Journal Citation Reports, released 2026).",
   publications: [
+    { type: "article", year: 2026, impact: "3.6",
+      authors: "Hosen, M. S., Alam, S., and Hasanuzzaman, M.",
+      title: "Comparative study of green and red ecotypes of napier grass under salt and waterlogging stress",
+      venue: "Physiology and Molecular Biology of Plants", doi: "10.1007/s12298-026-01825-0" },
     { type: "article", year: 2026,
       authors: "Hasanuzzaman, M., Alam, S., Hosen, M. S., Rummana, S., and Alam, M. M.",
       title: "Silymarin orchestrates reactive oxygen species metabolism, ion homeostasis and morpho-physiological traits to confer salt tolerance in <i>Brassica napus</i>",

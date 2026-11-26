@@ -302,6 +302,71 @@
     };
   };
 
+  /* ---------- TWO NAPIER GRASS ECOTYPES under salt and waterlogging ---------- */
+  T.ecotypes = function (pre, p) {
+    var svg = defs(pre) +
+      '<rect x="0" y="212" width="456" height="68" fill="url(#' + pre + 'soil)"/>' +
+      '<line x1="0" y1="212" x2="456" y2="212" class="soil-line"/>' +
+      '<text x="8" y="272" class="lbl tiny">Pot soil</text>' +
+      '<text x="448" y="272" text-anchor="end" class="lbl tiny tog" style="fill:' + COL.na + '" data-on="' + on(p.saltOn) + '">+ NaCl in irrigation water</text>';
+    /* standing water for waterlogging */
+    svg += '<g class="tog" data-on="' + on(p.waterOn) + '">' +
+      '<rect x="0" y="190" width="456" height="22" class="water"/>' +
+      '<path d="M0 190 q 12 -4 24 0 t 24 0 t 24 0 t 24 0 t 24 0 t 24 0 t 24 0 t 24 0 t 24 0 t 24 0 t 24 0 t 24 0 t 24 0 t 24 0 t 24 0 t 24 0 t 24 0 t 24 0 t 24 0" class="wave"/>' +
+      '<text x="228" y="206" text-anchor="middle" class="lbl tiny" style="fill:' + COL.h2o + '">Waterlogged · low O₂</text></g>';
+    function clump(cx, color, name) {
+      var g = "";
+      /* fibrous roots */
+      [[-34, 52], [-22, 62], [-8, 66], [6, 64], [20, 60], [32, 50]].forEach(function (r) {
+        g += '<path d="M' + cx + ' 214 C ' + (cx + r[0] * 0.3) + ' ' + (214 + r[1] * 0.5) + ', ' + (cx + r[0] * 0.8) + ' ' + (214 + r[1] * 0.8) + ', ' + (cx + r[0]) + ' ' + (214 + r[1] * 0.9) + '" class="rootline"/>';
+      });
+      /* pseudostems */
+      [-8, -3, 2, 7].forEach(function (dx) { g += '<path d="M' + (cx + dx) + ' 214 L ' + (cx + dx * 1.4) + ' 150" class="pseudostem" style="stroke:' + color + '"/>'; });
+      /* long arching blades */
+      var blades = [
+        [-6, 150, -70, 70, -96, 112], [-2, 140, -54, 40, -84, 58], [0, 130, -20, 20, -40, 26],
+        [2, 132, 18, 18, 36, 22], [4, 140, 52, 36, 84, 50], [6, 150, 70, 66, 98, 104], [0, 160, -36, 96, -66, 150], [2, 160, 40, 96, 70, 148]
+      ];
+      blades.forEach(function (b) {
+        var d = "M" + (cx + b[0]) + " " + b[1] + " C " + (cx + b[0] + b[2] * 0.3) + " " + (b[1] - 40) + ", " + (cx + b[2]) + " " + b[3] + ", " + (cx + b[4]) + " " + b[5];
+        g += '<path d="' + d + '" class="napier" style="stroke:' + color + '"/><path d="' + d + '" class="blade-mid"/>';
+      });
+      g += '<text x="' + cx + '" y="18" text-anchor="middle" class="lbl-hi">' + esc(name) + '</text>';
+      return g;
+    }
+    svg += clump(118, "rgba(70,190,110,.75)", "Green ecotype") + clump(338, "rgba(196,92,120,.8)", "Red ecotype");
+    svg += '<text x="228" y="36" text-anchor="middle" class="lbl tiny" font-style="italic">' + esc(p.where || "") + '</text>';
+    /* flows: Na+ from soil into each clump, ROS in leaves, O2 bubbles under waterlogging */
+    svg += '<path id="' + pre + 'na1" class="flowpath" d="M40 268 C 70 250, 100 232, 118 214 L 118 150"/>' +
+      '<path id="' + pre + 'na2" class="flowpath" d="M420 268 C 390 250, 356 232, 338 214 L 338 150"/>' +
+      '<path id="' + pre + 'ros1" class="flowpath" d="M118 150 C 96 120, 70 100, 40 96"/>' +
+      '<path id="' + pre + 'ros2" class="flowpath" d="M338 150 C 360 120, 390 100, 420 96"/>' +
+      '<path id="' + pre + 'o2a" class="flowpath" d="M200 236 L 200 176"/>' +
+      '<path id="' + pre + 'o2b" class="flowpath" d="M256 240 L 256 176"/>';
+    /* dual meters: green vs red ecotype */
+    var x = 470, out = '<line x1="456" y1="20" x2="456" y2="260" class="divider"/>';
+    out += '<text x="' + x + '" y="30" class="lbl tiny"><tspan style="fill:#46be6e">■</tspan> green  <tspan style="fill:#c45c78">■</tspan> red</text>';
+    (p.dual || []).forEach(function (m, k) {
+      var y = 60 + k * 70;
+      out += '<text x="' + x + '" y="' + y + '" class="lbl">' + esc(m.label) + '</text>' +
+        '<rect x="' + x + '" y="' + (y + 9) + '" width="150" height="6" rx="3" class="mbg"/>' +
+        '<rect x="' + x + '" y="' + (y + 9) + '" width="150" height="6" rx="3" class="mfill" style="fill:#46be6e" data-vals="' + on(m.green) + '"/>' +
+        '<rect x="' + x + '" y="' + (y + 21) + '" width="150" height="6" rx="3" class="mbg"/>' +
+        '<rect x="' + x + '" y="' + (y + 21) + '" width="150" height="6" rx="3" class="mfill" style="fill:#c45c78" data-vals="' + on(m.red) + '"/>';
+    });
+    svg += out;
+    return {
+      svg: svg, flows: [
+        { path: pre + "na1", color: COL.na, counts: p.na, r: 3, speed: 30 },
+        { path: pre + "na2", color: COL.na, counts: p.na, r: 3, speed: 30 },
+        { path: pre + "ros1", color: COL.ros, counts: p.rosGreen, r: 2.8, speed: 26 },
+        { path: pre + "ros2", color: COL.ros, counts: p.rosRed, r: 2.8, speed: 26 },
+        { path: pre + "o2a", color: "rgba(106,174,232,.8)", counts: p.bubbles, r: 2.4, speed: 14 },
+        { path: pre + "o2b", color: "rgba(106,174,232,.8)", counts: p.bubbles, r: 2, speed: 11 }
+      ]
+    };
+  };
+
   /* ---------- CLIMATE DATA: one chart that changes at each stage ---------- */
   T.pipeline = function (pre, p) {
     var svg = defs(pre), n = p.stages.length, w = 96, gap = (608 - n * w) / (n - 1);
@@ -386,6 +451,10 @@
       (p.meters ? '<div class="hmeters">' + p.meters.map(function (m) {
         return '<div class="hm"><span>' + esc(m.label) + '</span><i><b class="' + goodKind(m.label) + '" data-vals="' + on(m.vals) + '"></b></i></div>';
       }).join("") + '</div>' : "") +
+      (p.dual ? '<div class="hmeters">' + p.dual.map(function (m) {
+        return '<div class="hm"><span>' + esc(m.label) + ' · green</span><i><b class="eco-g" data-vals="' + on(m.green) + '"></b></i></div>' +
+          '<div class="hm"><span>' + esc(m.label) + ' · red</span><i><b class="eco-r" data-vals="' + on(m.red) + '"></b></i></div>';
+      }).join("") + '</div>' : "") +
       '<div class="panel__foot"><p class="caption" aria-live="polite"></p><div class="states" role="group" aria-label="Condition"></div></div>' +
       '</div>' +
       (p.doi ? '<a class="proj__link" href="https://doi.org/' + p.doi + '" target="_blank" rel="noopener">Read the paper <span aria-hidden="true">↗</span></a>' : "");
@@ -426,7 +495,7 @@
   function fitViews() {
     var narrow = window.innerWidth <= 700;
     cards.forEach(function (c) {
-      c.svg.setAttribute("viewBox", narrow && c.p.meters ? "0 0 452 280" : "0 0 640 280");
+      c.svg.setAttribute("viewBox", narrow && (c.p.meters || c.p.dual) ? "0 0 456 280" : "0 0 640 280");
     });
   }
   fitViews();

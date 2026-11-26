@@ -156,6 +156,11 @@ h1, h2, h3, p { margin: 0; }
 .dot { fill: rgba(237, 234, 227, .8); }
 .trendline { stroke: #e5b45a; stroke-width: 2; }
 .arrow { fill: none; stroke: rgba(237, 234, 227, .55); stroke-width: 1.4; }
+.water { fill: rgba(106, 174, 232, .14); }
+.wave { fill: none; stroke: rgba(106, 174, 232, .55); stroke-width: 1.2; }
+.pseudostem { fill: none; stroke-width: 3; stroke-linecap: round; opacity: .85; }
+.napier { fill: none; stroke-width: 4.2; stroke-linecap: round; }
+.hm b.eco-g { background: #46be6e; } .hm b.eco-r { background: #c45c78; }
 .particle { filter: drop-shadow(0 0 3px currentColor); }
 
 /* ---------- outro ---------- */

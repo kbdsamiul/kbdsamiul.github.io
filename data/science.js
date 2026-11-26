@@ -16,6 +16,32 @@ window.SCIENCE = {
   projects: [
 
     {
+      years: "2026",
+      title: "Green and red napier grass under salt and waterlogging",
+      context: "Physiology and Molecular Biology of Plants 2026",
+      template: "ecotypes",
+      where: "Pennisetum purpureum × P. glaucum",
+      saltOn: [1, 3],
+      waterOn: [2],
+      na: [0, 6, 2, 6],
+      rosGreen: [0, 6, 5, 6],
+      rosRed: [0, 4, 4, 4],
+      bubbles: [0, 0, 4, 0],
+      dual: [
+        { label: "Na⁺ in leaves", green: [0.15, 0.85, 0.45, 0.85], red: [0.15, 0.85, 0.45, 0.85] },
+        { label: "MDA and H₂O₂", green: [0.15, 0.85, 0.7, 0.85], red: [0.15, 0.65, 0.55, 0.65] },
+        { label: "Antioxidants and proline", green: [0.3, 0.85, 0.75, 0.85], red: [0.3, 0.55, 0.5, 0.55] }
+      ],
+      states: [
+        { label: "Control", caption: "Control. Both ecotypes grow without ionic or oxidative stress." },
+        { label: "Salinity", caption: "Salinity (100 and 150 mM NaCl). Na⁺ builds up in both ecotypes and causes ionic toxicity, more than waterlogging does." },
+        { label: "Waterlogging", caption: "Waterlogging (11 and 22 days). The root zone runs short of oxygen. MDA and H₂O₂ rise in both ecotypes, most in the green one." },
+        { label: "Verdict", caption: "Green napier is the more tolerant ecotype, especially to salt, through stronger antioxidant defence (CAT, APX, POD, GR) and proline-based osmotic adjustment." }
+      ],
+      doi: "10.1007/s12298-026-01825-0"
+    },
+
+    {
       years: "2023 - 2025",
       title: "Plant growth-promoting bacteria for rice under salt stress",
       context: "MSc thesis · Sher-e-Bangla Agricultural University · under review, International Journal of Molecular Sciences",
